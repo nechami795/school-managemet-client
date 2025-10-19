@@ -99,7 +99,7 @@ This repository contains the frontend client code for the School Project applica
 
 1. Clone the repository:
 ```bash
-    git clone https://github.com/chanaFridman/school-management-client.git
+    git clone https://github.com/nechami795/school-management-client.git
 ```
 
 2. Install dependencies:
@@ -114,13 +114,3 @@ This repository contains the frontend client code for the School Project applica
 
 The application will open automatically in your default browser at `http://localhost:5173`
 
-## 📚 Server Repository
-
-The backend server code is available in:
-[school-management-server](https://github.com/chanaFridman/school-management-server)
-
-## 📞 Contact
-
-Chana Fridman - [chana.fridman7@gmail.com](mailto:chana.fridman7@gmail.com)
-
-Project Link: [https://github.com/chanaFridman/school-management-client](https://github.com/chanaFridman/school-management-client)
