@@ -1,0 +1,1210 @@
+/* :root {
+  --primary-color: #10b981 !important;
+  --primary-color-text: #ffffff;
+  --highlight-bg: #10b981;
+  --highlight-text-color: #ffffff;
+
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+} */
+
+:root {
+  --primary-color: #0288d1 !important;
+  --primary-color-hover: #0277bd !important; /* אפשר לשנות גם את הצבע בהובר */
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* padding-top: 4rem; */
+}
+
+#root {
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* סגנון כפתורים מותאם אישית – לא ישפיע על PrimeReact */
+.custom-button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+.custom-button:hover {
+  border-color: #646cff;
+}
+.custom-button:focus,
+.custom-button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* שורת קלט של PrimeReact - לוודא שהיא תמיד מלאה */
+.p-password,
+.p-password-input,
+.p-inputtext {
+  width: 100% !important;
+  display: block;
+  box-sizing: border-box;
+}
+
+.p-input-icon-right > .pi {
+  right: 0.75rem; /* מרחק מהשמאל */
+   top: 1.75rem;
+  transform: translateY(-50%);
+  /* position: absolute; */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+
+    /* תן ל-theme של PrimeReact לנהל צבעים */
+  }
+
+  a:hover {
+    /* color: #747bff; */
+  }
+
+  .custom-button {
+    /* background-color: #f9f9f9; */
+  }
+}
+
+
+/* styles.css */
+.menu-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem;
+}
+
+.menu-header {
+  margin-bottom: 2rem;
+}
+
+.menu-header-card {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* כרטיסי תפריט */
+.menu-card {
+  height: 280px;
+  border-radius: 25px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.menu-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* תוכן הכרטיס */
+.menu-card-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.icon-container {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+}
+
+.icon {
+  font-size: 2.5rem;
+  color: white;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  margin: 0 0 0.5rem 0;
+}
+
+.card-subtitle {
+  color: rgba(255,255,255,0.8);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* רשת גמישה */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* פוטר */
+.menu-footer {
+  text-align: center;
+  margin-top: 3rem;
+  color: #6B7280;
+}
+
+table .p-inputtext {
+  width: auto !important;
+  min-width: 60px; /* לדוגמה */
+  display: inline-block !important;
+}
+/* ניתן להוסיף התאמות לפי הצורך */
+/* 
+.p-card {
+    transition: all 0.3s ease-in-out;
+}
+
+.p-card:hover {
+    transform: translateY(-5px);
+}
+
+.p-divider.p-divider-horizontal:before {
+    border-top: 1px solid var(--surface-border);
+} */
+
+
+
+/* Classes Component Styles */
+.p-datatable .p-datatable-thead > tr > th {
+    background: var(--surface-50);
+    color: var(--surface-900);
+    font-weight: 600;
+    padding: 1rem;
+    border: none;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+    transition: background-color 0.2s;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+    padding: 1rem;
+    border: none;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+    background: var(--surface-100);
+}
+
+.p-button.p-button-rounded {
+    width: 2.5rem;
+    height: 2.5rem;
+    transition: transform 0.2s;
+}
+
+.p-button.p-button-rounded:hover {
+    transform: translateY(-2px);
+}
+
+.p-dialog .p-dialog-header {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    background: var(--surface-50);
+}
+
+.p-dialog .p-dialog-content {
+    padding: 2rem;
+}
+
+/* Tooltip customization */
+.p-tooltip {
+    font-size: 0.875rem;
+}
+
+.p-tooltip .p-tooltip-text {
+    background: var(--surface-900);
+    color: var(--surface-0);
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Dialog Styles */
+.p-dialog .p-dialog-content {
+    padding: 2rem;
+}
+
+.p-dialog .p-dropdown {
+    width: 100%;
+}
+
+.p-dialog .p-button {
+    margin: 0.5rem 0;
+}
+
+/* Add hover effect to dropdown items */
+.p-dropdown-item:hover {
+    background-color: var(--surface-100) !important;
+}
+
+/* Style for exam schedule container */
+.exam-schedule-container {
+    padding: 1rem;
+    background-color: var(--surface-card);
+    border-radius: 6px;
+}
+
+.graph-container {
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.graph-title {
+    color: var(--surface-900);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.graph-subtitle {
+    color: var(--surface-700);
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.graph-card {
+    background: var(--surface-0);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* Dropdown Styling */
+.graph-dropdown {
+    background: var(--surface-0);
+    border: 1px solid var(--surface-200);
+    transition: all 0.2s;
+}
+
+.graph-dropdown:hover {
+    border-color: var(--primary-color);
+}
+
+/* Button Group Styling */
+.graph-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.graph-buttons .p-button {
+    transition: all 0.2s;
+    border-radius: 8px;
+}
+
+/* Custom button colors */
+.graph-buttons .p-button.average-button {
+    background-color: #3B82F620;
+    color: #3B82F6;
+    border-color: #3B82F6;
+}
+
+.graph-buttons .p-button.distribution-button {
+    background-color: #10B98120;
+    color: #10B981;
+    border-color: #10B981;
+}
+
+.graph-buttons .p-button.stddev-button {
+    background-color: #8B5CF620;
+    color: #8B5CF6;
+    border-color: #8B5CF6;
+}
+
+.graph-buttons .p-button.median-button {
+    background-color: #F59E0B20;
+    color: #F59E0B;
+    border-color: #F59E0B;
+}
+
+/* Chart container styling */
+.chart-container {
+    background: var(--surface-0);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem auto;
+    max-width: 800px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* Statistics display */
+.stats-display {
+    background: var(--surface-0);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--surface-700);
+    margin: 1rem 0;
+}
+
+.stats-display strong {
+    color: var(--surface-900);
+    font-weight: 600;
+}
+
+/* Error message styling */
+.error-message {
+    background-color: #FEE2E2;
+    color: #EF4444;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* Container Styles */
+.exam-schedule-card {
+    background: var(--surface-0);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    margin-top: 0 !important;
+}
+
+/* Header Styles */
+.exam-schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    background: var(--surface-card);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+.exam-schedule-card .p-card-content {
+    padding-top: 0 !important; /* הפחתת ריווח פנימי */
+}
+
+.exam-schedule-title {
+    color: var(--surface-900);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.exam-schedule-title i {
+    color: #8B5CF6;
+    margin-right: 0.5rem;
+}
+
+/* Calendar Styles */
+.fc {
+    background: var(--surface-card);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.fc .fc-toolbar-title {
+    color: var(--surface-700);
+    font-size: 1.25rem;
+}
+
+.fc .fc-button-primary {
+    background: #8B5CF620 !important;
+    border-color: #8B5CF6 !important;
+    color: #8B5CF6 !important;
+}
+
+.fc .fc-button-primary:hover {
+    background: #8B5CF640 !important;
+}
+
+.fc .fc-daygrid-day:hover {
+    background: var(--surface-50);
+}
+
+/* Event Styles */
+.fc-event {
+    background: #10B98120 !important;
+    border: 1px solid #10B981 !important;
+    padding: 0.5rem !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.1) !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.fc-event:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.2) !important;
+    background: #10B98140 !important;
+}
+
+.fc-event-title {
+    color: #10B981 !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+}
+
+.fc-event-time {
+    color: #10B981 !important;
+    font-size: 0.75rem !important;
+    opacity: 0.8 !important;
+}
+
+/* Dialog Styles */
+.exam-dialog .p-dialog-header,
+.exam-details-dialog .p-dialog-header {
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--surface-100);
+}
+
+/* Button Styles - using Menu colors */
+.add-exam-btn {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border-color: #3B82F6 !important;
+}
+
+.add-exam-btn:hover {
+    background: #3B82F640 !important;
+    transform: translateY(-2px);
+}
+
+.update-btn {
+    background: #10B98120 !important;
+    color: #10B981 !important;
+    border-color: #10B981 !important;
+}
+
+.update-btn:hover {
+    background: #10B98140 !important;
+}
+
+.delete-btn {
+    background: #F9731620 !important;
+    color: #F97316 !important;
+    border-color: #F97316 !important;
+}
+
+.delete-btn:hover {
+    background: #F9731640 !important;
+}
+
+/* Exam Details Styles */
+.exam-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--surface-50);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: transform 0.2s;
+}
+
+.exam-detail-item:hover {
+    transform: translateY(-2px);
+}
+
+.exam-detail-item i {
+    color: #8B5CF6;
+    font-size: 1.1rem;
+}
+
+/* Dropdown and Calendar Input Styles */
+.p-dropdown,
+.p-calendar {
+    border-color: var(--surface-200);
+}
+
+.p-dropdown:hover,
+.p-calendar:hover {
+    border-color: #3B82F6;
+}
+
+.p-dropdown.p-focus,
+.p-calendar.p-focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 2px #3B82F615;
+}
+.settings-container {
+    background: var(--surface-ground);
+    padding: 2rem;
+}
+
+.settings-card {
+    background: var(--surface-card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.settings-title {
+    color: var(--surface-900);
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    color: var(--surface-700);
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Input Groups Styling */
+.p-inputgroup {
+    margin-bottom: 1rem;
+}
+
+.p-inputtext {
+    border-color: var(--surface-200);
+}
+
+.p-inputtext:hover {
+    border-color: #8B5CF6;
+}
+
+/* Button Styles using Menu colors */
+.add-class-btn {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border-color: #3B82F6 !important;
+}
+
+.add-class-btn:hover {
+    background: #3B82F640 !important;
+    transform: translateY(-2px);
+}
+
+.delete-class-btn {
+    background: #F9731620 !important;
+    color: #F97316 !important;
+    border-color: #F97316 !important;
+}
+
+.delete-class-btn:hover {
+    background: #F9731640 !important;
+    transform: translateY(-2px);
+}
+
+.add-subject-btn {
+    background: #10B98120 !important;
+    color: #10B981 !important;
+    border-color: #10B981 !important;
+}
+
+.add-subject-btn:hover {
+    background: #10B98140 !important;
+    transform: translateY(-2px);
+}
+
+.send-message-btn {
+    background: #8B5CF620 !important;
+    color: #8B5CF6 !important;
+    border-color: #8B5CF6 !important;
+}
+
+.send-message-btn:hover {
+    background: #8B5CF640 !important;
+    transform: translateY(-2px);
+}
+
+/* Dropdown and MultiSelect Styling */
+.p-dropdown, .p-multiselect {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.p-dropdown:hover, .p-multiselect:hover {
+    border-color: #8B5CF6;
+}
+
+.p-inputtextarea:hover {
+    border-color: #8B5CF6;
+}
+.app-bar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.p-menubar {
+    background: var(--surface-card) !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+}
+
+.app-logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #3B82F6;
+}
+
+.app-logo:hover {
+    color: #2563EB;
+}
+
+/* User Menu */
+.user-avatar {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border: 1px solid #3B82F6 !important;
+}
+
+.p-overlaypanel {
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+.p-overlaypanel .p-overlaypanel-close {
+    display: none !important; /* מסתיר את כפתור הסגירה */
+}
+
+.user-panel {
+    padding: 1rem;
+    min-width: 200px;
+}
+
+.user-panel p {
+    margin: 0.5rem 0;
+    color: var(--surface-700);
+}
+
+.user-panel strong {
+    color: var(--surface-900);
+}
+
+/* כפתורים */
+.login-button {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border: 1px solid #3B82F6 !important;
+}
+
+.login-button:hover {
+    background: #3B82F640 !important;
+}
+
+.logout-button {
+    background: #F9731620 !important;
+    color: #F97316 !important;
+    border: 1px solid #F97316 !important;
+}
+
+.logout-button:hover {
+    background: #F9731640 !important;
+}
+/* עיצוב דף ההתחברות */
+.login-icon-container {
+    background: #10B98120 !important;  /* ירוק בהיר */
+    border: 1px solid #10B981 !important;
+}
+
+.login-icon {
+    color: #10B981 !important;  /* ירוק */
+}
+
+/* שדות קלט */
+.p-inputtext:hover,
+.p-password:hover input {
+    border-color: #10B981 !important;  /* ירוק */
+}
+
+.p-inputtext:focus,
+.p-password-focused input {
+    border-color: #10B981 !important;  /* ירוק */
+    box-shadow: 0 0 0 1px #10B98120 !important;  /* ירוק בהיר */
+}
+
+.p-input-icon-right > i {
+    color: #10B981 !important;  /* ירוק */
+}
+
+/* כפתור התחברות */
+.login-button {
+    background: #10B98120 !important;  /* ירוק בהיר */
+    border: 1px solid #10B981 !important;  /* ירוק */
+    color: #10B981 !important;  /* ירוק */
+}
+
+.login-button:hover {
+    background: #10B98140 !important;  /* ירוק בהיר יותר */
+}
+
+/* הודעת שגיאה */
+.p-message.p-message-error {
+    background: #F9731620 !important;  /* כתום בהיר */
+    border: 1px solid #F97316 !important;  /* כתום */
+    color: #F97316 !important;  /* כתום */
+}
+
+.student-button {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border-color: #3B82F6 !important;
+}
+
+.student-button:hover {
+    background: #3B82F640 !important;
+}
+
+.delete-button {
+    background: #F9731620 !important;
+    color: #F97316 !important;
+    border-color: #F97316 !important;
+}
+
+.delete-button:hover {
+    background: #F9731640 !important;
+}
+
+.export-button {
+    background: #10B98120 !important;
+    color: #10B981 !important;
+    border-color: #10B981 !important;
+}
+
+.export-button:hover {
+    background: #10B98140 !important;
+}
+
+.view-grades-button {
+    background: #8B5CF620 !important;
+    color: #8B5CF6 !important;
+    border-color: #8B5CF6 !important;
+}
+
+.view-grades-button:hover {
+    background: #8B5CF640 !important;
+}
+.grade-sheet-container {
+    background: var(--surface-card);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 2rem;
+}
+
+.grade-sheet-title {
+    color: var(--surface-900);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* כפתורי עריכה */
+.edit-grade-button {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border-color: #3B82F6 !important;
+}
+
+.edit-grade-button:hover {
+    background: #3B82F640 !important;
+}
+
+/* כפתור גרפים */
+.graph-button {
+    background: #10B98120 !important;
+    color: #10B981 !important;
+    border-color: #10B981 !important;
+}
+
+.graph-button:hover {
+    background: #10B98140 !important;
+}
+
+/* Input Number Styling */
+.p-inputnumber-button {
+    background: #8B5CF620 !important;
+    color: #8B5CF6 !important;
+    border-color: #8B5CF6 !important;
+}
+
+.p-inputnumber-button:hover {
+    background: #8B5CF640 !important;
+}
+
+/* Dialog Styling */
+.p-dialog {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.p-dialog .p-dialog-header {
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--surface-200);
+}
+
+/* DataTable Styling */
+.grade-table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.grade-table .p-datatable-header {
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--surface-200);
+}
+
+.grade-table .p-column-header-content {
+    color: var(--surface-700);
+    font-weight: 600;
+}
+
+.grade-table .p-datatable-tbody > tr > td {
+    padding: 1rem;
+}
+
+.grade-table .p-row-editor-init {
+    color: #3B82F6 !important;
+}
+
+.grade-table .p-row-editor-save {
+    color: #10B981 !important;
+}
+
+.grade-table .p-row-editor-cancel {
+    color: #F97316 !important;
+}
+.grade-graphs-container {
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.grade-graphs-title {
+    color: var(--surface-900);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.exam-select {
+    padding: 0.5rem;
+    border: 1px solid #3B82F6;
+    border-radius: 6px;
+    background: #3B82F620;
+    color: #3B82F6;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.exam-select:hover {
+    background: #3B82F640;
+}
+
+.loading-text {
+    color: #8B5CF6;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.no-data-text {
+    color: #F97316;
+    text-align: center;
+    font-size: 1.1rem;
+}.teacher-container {
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* New Teacher Button */
+.new-teacher-button {
+    background: #10B98120 !important;
+    color: #10B981 !important;
+    border-color: #10B981 !important;
+}
+
+.new-teacher-button:hover {
+    background: #10B98140 !important;
+}
+
+/* Edit Button */
+.edit-teacher-button {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border-color: #3B82F6 !important;
+}
+
+.edit-teacher-button:hover {
+    background: #3B82F640 !important;
+}
+
+/* Delete Button */
+.delete-teacher-button {
+    background: #F9731620 !important;
+    color: #F97316 !important;
+    border-color: #F97316 !important;
+}
+
+.delete-teacher-button:hover {
+    background: #F9731640 !important;
+}
+
+/* Schedule Button */
+.schedule-button {
+    background: #8B5CF620 !important;
+    color: #8B5CF6 !important;
+    border-color: #8B5CF6 !important;
+}
+
+.schedule-button:hover {
+    background: #8B5CF640 !important;
+}
+
+/* Dialog Styling */
+.p-dialog .p-dialog-header {
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--surface-200);
+}
+
+.p-dialog .p-dialog-content {
+    background: var(--surface-card);
+}.teachers-container {
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.teachers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.teachers-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--surface-900);
+    margin: 0;
+}
+
+.p-toolbar {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.p-datatable {
+    margin-top: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.p-datatable .p-datatable-header {
+    background: var(--surface-card);
+    padding: 1rem;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+    background: var(--surface-100);
+    color: var(--surface-900);
+    padding: 1rem;
+    font-weight: 600;
+}
+.schedule-container {
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.schedule-table th {
+    background: var(--surface-100);
+    padding: 1rem;
+    font-weight: 600;
+    color: var(--surface-900);
+    text-align: center;
+}
+
+.schedule-table td {
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid var(--surface-200);
+}
+
+.lesson-cell {
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.subject-name {
+    color: var(--surface-900);
+    font-weight: 500;
+}
+
+.class-name {
+    color: var(--surface-600);
+}
+
+/* כפתורי פעולה */
+.add-lesson-button {
+    background: #10B98120 !important;
+    color: #10B981 !important;
+    border-color: #10B981 !important;
+}
+
+.add-lesson-button:hover {
+    background: #10B98140 !important;
+}
+
+.edit-lesson-button {
+    background: #3B82F620 !important;
+    color: #3B82F6 !important;
+    border: none !important;
+}
+
+.edit-lesson-button:hover {
+    background: #3B82F640 !important;
+}
+
+.delete-lesson-button {
+    background: #F9731620 !important;
+    color: #F97316 !important;
+    border: none !important;
+}
+
+.delete-lesson-button:hover {
+    background: #F9731640 !important;
+}
+
+/* Dialog Styling */
+.p-dialog .p-dialog-header {
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--surface-200);
+}
+
+.p-dialog .p-dialog-content {
+    padding: 2rem;
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+/* Dialog Styling */
+.p-dialog .p-dialog-content {
+    padding: 2rem;
+}
+
+.p-dialog .field {
+    margin-bottom: 1.5rem;
+}
+
+.p-dialog .p-dropdown {
+    height: 3rem !important;
+    width: 100% !important;
+}
+
+.p-dialog .p-dialog-footer {
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    border-top: 1px solid var(--surface-200);
+}
+
+.p-dialog label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--surface-700);
+    font-weight: 500;
+}
+
+
+.dialog-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+/* Paginator Styling */
+.p-paginator .p-dropdown {
+    width: 5rem !important;
+    margin-left: 0.5rem;
+}
+
+.p-paginator .p-paginator-current {
+    min-width: auto;
+}
+
